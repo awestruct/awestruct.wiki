@@ -1,0 +1,7 @@
+Discussion will happen on IRC (#awestruct on freenode) and / or talk@awestruct.org. Below are the major issues (issues need to be created to be tracked) needed for a new 0.5.0 version. If you have other thoughts for awestruct, please speak up on irc or the mailing list.
+
+== Windows Compatibility
+
+== JRuby Compatibility
+
+== Conversion to Tilt
