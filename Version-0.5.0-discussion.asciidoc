@@ -5,3 +5,7 @@ Discussion will happen on IRC (#awestruct on freenode) and / or talk@awestruct.o
 == JRuby Compatibility
 
 == Conversion to Tilt
+
+== Cut down the list of dependencies
+
+Goes along with converting to tilt. We may also look at simply supporting rack / rackup and creating a basic config.ru which will default to WebBrick if no other server is installed.
