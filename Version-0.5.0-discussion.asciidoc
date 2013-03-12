@@ -2,10 +2,18 @@ Discussion will happen on IRC (#awestruct on freenode) and / or talk@awestruct.o
 
 == Windows Compatibility
 
+At this point in time, Windows continues to be an issue, we're going to continue to work on it, but it may be that for now Windows compatibility will come via JRuby.
+
 == JRuby Compatibility
+
+What we have works very well now, as long as you aren't using auto (+--auto+ or +-d+) tracking of dependencies. Everything else should be working fine.
 
 == Conversion to Tilt
 
+This has been accomplished and is complete. It requires a little more setup for the user in adding gems that are no longer hard dependencies of awestruct, such as +haml+, +textile+, +markdown+, etc. More information will be forth coming about how to do this.
+
 == Cut down the list of dependencies
 
-Goes along with converting to tilt. We may also look at simply supporting rack / rackup and creating a basic config.ru which will default to WebBrick if no other server is installed.
+Goes along with converting to tilt. We may also look at simply supporting +rack+ / +rackup+ and creating a basic config.ru which will default to Webrick if no other server is installed.
+
+I believe we have greatly cut down the list of dependencies by switching to tilt and making things like coffee-script and minification optional. Awestruct was a +rack+ based application before, but the application was hidden. Now we're fully using it and allowing +rack+ to determine the server based on what is available on the system (+thin+, +puma+, +mongrel+, etc).
