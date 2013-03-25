@@ -231,6 +231,8 @@ If you want to see the DEBUG output, pass the +-w+ flag to the +awestruct+ comma
 
 Then look in the file +.awestruct/debug.log+ to see the debugging output.
 
+NOTE: Currently this file is VERY verbose, and in all actuality is probably too verbose for most users. We will be adding new logging levels and corresponding switches in future releases to help with this problem.
+
 == Bootstrap upgrade
 
 Many of you who use Awestruct have probably taken advantage of the Bootstrap integration via https://github.com/thomas-mcdonald/bootstrap-sass[bootstrap-sass].
