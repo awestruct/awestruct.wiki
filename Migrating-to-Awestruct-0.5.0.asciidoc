@@ -1,0 +1,300 @@
+= Migrating to Awestruct 0.5.0
+Dan Allen
+:example-migration-diff: https://github.com/mojavelinux/awestruct.org/compare/mojavelinux:0.5.0-migration-start...mojavelinux:0.5.0-migration-end
+
+Awestruct 0.5.0 marks a significant evolution in the history of the project.
+Understandably, that means you'll have to change a few things in your project to use it.
+
+== Migration example
+
+We recently migrated http://awestruct.org from Awestruct 0.4.5 to Awestruct 0.5.0.
+You can have a look at the {example-migration-diff}[git diff] to see what changes we made.
+
+This document describes those changes and more.
+
+== Bundler
+
+We highly recommend that you use Bundler to manage the dependencies for your project.
+http://gembundler.com[Bundler] maintains a consistent environment for running a Ruby application, in this case Awestruct.
+Using Bundler has many benefits, the most important of which is that you don't rely on libraries that are only installed on your system.
+
+To use Bundler, add a Gemfile to the root of your project.
+We'll start by adding a dependency on Awestruct.
+
+.Gemfile
+[source,ruby]
+----
+source 'https://rubygems.org'
+
+gem 'awestruct', '~> 0.5.0'
+----
+
+You can then use Bundler to install the dependencies declared in this file:
+
+ $ bundle install
+
+To run Awestruct (in development mode), you'll use:
+
+ $ bundle exec awestruct -d
+
+There are ways to avoid having to type +bundle exec+, which include a shell alias, a Rake task or using rubygems-bundler.
+That problem is best discussed elsewhere.
+Let's get on with the migration.
+
+== Tilt and dependencies
+
+First, it's important to know that Awestruct now delegates to Tilt to handle the rendering of most files.
+Tilt is a generic interface to numerous template engines in the Ruby ecosystem.
+
+The switch to Tilt means a few things:
+
+* Tilt loads template libraries as needed
+* You must explicitly install the libraries for the templates you use
+** The libraries must also be added to your Gemfile if you're using Bundler
+* All engine options are configured in +_config/site.yml+ in a unified way
+** Awestruct loads some presets defined in +default-site.yml+ within the Awestruct gem
+
+Here are some of the dependencies you may need to install (and add to your +Gemfile+):
+
+Haml::
++
+....
+gem 'haml', '~> 4.0.0'
+....
+
+Markdown::
++
+....
+gem 'rdiscount', '~> 2.0.7', :platforms => [:ruby]
+gem 'kramdown', '~> 1.0.1', :platforms => [:jruby]
+....
++
+If you're using haml < 4.0.0, add Maruku for Markdown embedded in Haml
++
+....
+gem 'maruku', '~> 0.6.1', :platforms => [:jruby]
+....
+
+AsciiDoc::
++
+....
+gem 'asciidoctor', '~> 0.1.1'
+....
++
+IMPORTANT: Using the AsciiDoc Python processor (+asciidoc+) is no longer supported.
+It has been replaced by http://asciidoctor.org[Asciidoctor], a pure Ruby library for processing AsciiDoc source files.
+
+Textile::
++
+....
+gem 'RedCloth', '~> 4.2.9'
+....
+
+== Tilt options
+
+If you have two Markdown implementations installed (and defined in your +Gemfile+) and Tilt is selecting the wrong one, you can force it to use a different one.
+Let's assume you have both RDiscount and Maruku installed.
+By default, Tilt is going to choice RDiscount since it has higher precedence in the Tilt configuration.
+To get Tilt to prefer Maruku, add the following statement to +_ext/pipeline.rb+:
+
+----
+Tilt.prefer Tilt::MarukuTemplate
+----
+
+Once an engine is selected, you can pass option to it.
+Here are the engine options that Awestruct presets:
+
+.default-site.yml
+----
+haml:
+  :attr_wrapper: '"' 
+  :escape_attrs: :once
+  :format: :xhtml
+
+haml|html:
+  :format: :html5
+
+slim:
+  :sort_attrs: false
+  :disable_escape: true
+  :format: :xhtml
+
+slim|html:
+  :format: :html5
+
+asciidoctor:
+  :backend: html5
+  :safe: 1
+  :attributes:
+    imagesdir: /images
+    stylesdir: /stylesheets
+----
+
+Any engine options that you set in +_config/site.yml+ will be merged with these defaults.
+If the same option is found in both files, the one from +_config/site.yml+ will be used.
+
+The root key is comprised of the engine name or input extension and an optional output extension separated by a vertical bar.
+
+For instance, the +haml+ key defines options for the Haml engine.
+The +haml|html+ key defines options for the Haml engine when generating an HTML file.
+
+If you want to disable the pretty printing setting in Haml, add the following http://haml.info/docs/yardoc/Haml/Options.html[Haml option] to +_config/site.yml+:
+
+.Haml engine options in _config/site.yml
+----
+haml:
+  :ugly: true 
+----
+
+Compass output is handled in the same way.
+Although the following configuration is still honored,
+
+.Legacy compass options in _config/site.yml
+----
+compass_line_comments: true
+compass_output_style: :expanded
+----
+
+the Tilt engine configuration is now the prefered mechanism:
+
+.Sass (scss) engine options in _config/site.yml
+----
+scss:
+  :line_numbers: true
+  :style: :expanded
+----
+
+These options can also be set in an Awestruct profile.
+For instance, to compress CSS generated by Sass in production:
+
+.Production profile in _config/site.yml
+----
+profiles:
+  production:
+    scss:
+      :style: :compressed
+----
+
+== Built-in extensions
+
+Several of the built-in extensions dependend on additional libraries.
+Instead of requiring you to install these libraries to use Awestruct, the built-in extensions are only loaded if the required libraries are available.
+
+The extension that used to cause the most trouble is the minify extension.
+The minify extension was improved to use Ruby libraries rather than system binaries for compressing HTML and JavaScript (though it still uses the +pngcrush+ binrary to compress PNGs).
+When that change was made, it meant you had to install more dependencies, some of which didn't install well on all platforms.
+
+If you're not using the minify extension, you don't have to worry.
+Just ignore these warnings:
+
+ WARNING: Missing required dependency to activate optional built in extension
+ minify.rb -> cannot load such file -- htmlcompressor
+ WARNING: Missing required dependency to activate optional built in extension
+ coffeescripttransform.rb -> cannot load such file -- coffee-script
+
+If you are using it, you'll need to install the following dependencies (and add them to your +Gemfile+):
+
+----
+gem 'htmlcompressor', '~> 0.0.5'
+gem 'uglifier', '~> 1.3.0'
+gem 'therubyracer', '~> 0.11.4', :platforms => [:ruby]
+gem 'therubyrhino', '~> 2.0.2', :platforms => [:jruby]
+----
+
+The last two dependencies provide a JavaScript implementation, the first for MRI Ruby, the second for JRuby.
+These dependencies have proved to be quite problematic to install.
+An alternative is to install a JavaScript engine on your machine, then set the +EXECJS_RUNTIME+ environment variable according to which system binary you have available:
+
+js:: +export EXECJS_RUNTIME=SpiderMonkey+
+node:: +export EXECJS_RUNTIME=Node+
+nodejs:: +export EXECJS_RUNTIME=Node+
+
+Then you can use the minify extension.
+
+WARNING: The minify extension no longer supports compression of CSS.
+The prefered approach is to rename the file using the extension +.scss+ and allow the Sass engine to compress the output.
+
+== Quieter output
+
+When you run Awestruct 0.5.0, you'll notice that there is a lot less output.
+In particular, Awestruct no longer reports every file that it touches.
+This should make Awestruct run faster (since scrolling console output slows down programs in modern terminals).
+
+'Where did the output go?'
+
+All is not lost.
+All output messages are pumped through the Ruby Logger class.
+By default, only INFO level messages and above are shown on in the terminal.
+If you want to see the DEBUG output, pass the +-w+ flag to the +awestruct+ command:
+
+ $ awestruct -d -w
+
+Then look in the file +.awestruct/debug.log+ to see the debugging output.
+
+== Bootstrap upgrade
+
+Many of you who use Awestruct have probably taken advantage of the Bootstrap integration via https://github.com/thomas-mcdonald/bootstrap-sass[bootstrap-sass].
+If you have, note that Awestruct has upgraded to Bootstrap 2.3.0, the latest version of Bootstrap that bootstrap-sass supports at the time of this release.
+Since Awestruct has a transitive dependency on this library, it gets upgraded when you upgrade Awestruct.
+
+We noticed that the colors in the navbar had changed when we upgraded the awestruct.org site.
+Here are the variables we had to set above the bootstrap import in the Sass file:
+
+.stylesheets/styles.scss
+----
+$navbarBrandColor: #ddd;
+$navbarLinkColor: #999;
+$navbarLinkColorHover: #fff;
+$navbarLinkColorActive: #fff;
+$navbarBackgroundHighlight: rgba(0, 0, 0, .25);
+@import "bootstrap";
+----
+
+You may need to make a similar change.
+
+If you want to keep using an older version of Bootstrap, just declare the version explicitly in your Gemfile.
+
+== Development server
+
+The default development server has been changed from Thin to Webrick.
+In fact, Awestruct will use whatever http://rack.rubyforge.org/doc[Rack implementation] is available.
+If you want to use a different implementation, all you need to do is add a dependency in your +Gemfile+.
+For instance, to use Puma, simply add this line to your +Gemfile+:
+
+----
+gem 'puma', '~> 1.6.3'
+----
+
+The next time you start Awestruct in development mode, you'll see a difference startup message.
+
+== Other features and fixes
+
+.Additional new features
+* Added support for Slim templates (via Tilt)
+* Added optional support for compiling CoffeeScript (requires coffee-script gem and a JavaScript implementation)
+* Added support for compiling less stylesheets (requires less gem)
+* Use Ruby libraries (htmlcompressor and uglifier) instead of system commands for compressing HTML and JavaScript files
+* Allow default layout to be set for blog posts
+* Skip page if front matter attribute +draft+ is set to +true+
+* Added deployer for deploying to Amazon S3
+* Added man page for +awestruct+ command
+* Tighter integration between Awestruct and AsciiDoc
+** Attributes in AsciiDoc header can stand in for Awestruct front matter
+** Bidirectional front matter between Awestruct and AsciiDoc
+* DateTime is used instead of Time in posts extension to preserve timezone info
+* Ruby 2.0 compatibility
+
+.Fixes
+* Framework templates are loaded correctly when creating a new site
+* Change HTML generated by redirect extension so it actually redirects
+* Fix broken disqus extensions (was missing identifier)
+
+.Internal changes
+* Removed uses of hpricot in favor of Nokogiri
+* Added more thorough tests and more platforms to CI 
+
+== Known issues
+
+* Ruby 2.0.0 known to crash when running Awestruct, reason unknown
+* Haml 3.1.8 does not support all the Markdown implementations that Tilt supports
+* Textile extensions, previously activated by the Textile extension, are no longer loaded
