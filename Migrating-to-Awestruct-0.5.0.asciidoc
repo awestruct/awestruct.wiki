@@ -267,6 +267,8 @@ For instance, to use Puma, simply add this line to your +Gemfile+:
 gem 'puma', '~> 1.6.3'
 ----
 
+INFO: You may find the most current beta 2.0.0.b7, to work better on jruby
+
 The next time you start Awestruct in development mode, you'll see a difference startup message.
 
 == Other features and fixes
@@ -276,7 +278,7 @@ The next time you start Awestruct in development mode, you'll see a difference s
 * Added optional support for compiling CoffeeScript (requires coffee-script gem and a JavaScript implementation)
 * Added support for compiling less stylesheets (requires less gem)
 * Use Ruby libraries (htmlcompressor and uglifier) instead of system commands for compressing HTML and JavaScript files
-* Allow default layout to be set for blog posts
+* Allow default layout to be set for blog posts, by default this is the `blog` layout.
 * Skip page if front matter attribute +draft+ is set to +true+
 * Added deployer for deploying to Amazon S3
 * Added man page for +awestruct+ command
