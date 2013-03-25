@@ -267,7 +267,7 @@ For instance, to use Puma, simply add this line to your +Gemfile+:
 gem 'puma', '~> 1.6.3'
 ----
 
-INFO: You may find the most current beta 2.0.0.b7, to work better on jruby
+NOTE: You may find the most current beta 2.0.0.b7, to work better on jruby
 
 The next time you start Awestruct in development mode, you'll see a difference startup message.
 
