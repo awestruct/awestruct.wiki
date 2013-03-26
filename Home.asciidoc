@@ -1,2 +1,6 @@
+== Migration guides
+
+* link:wiki/Migrating-to-Awestruct-0.5.0[Migrating to Awestruct 0.5.0]
+
 == RoadMap
 * link:wiki/Version-0.5.0-discussion[0.5.0]
