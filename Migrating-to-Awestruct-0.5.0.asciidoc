@@ -278,7 +278,7 @@ The next time you start Awestruct in development mode, you'll see a difference s
 * Added optional support for compiling CoffeeScript (requires coffee-script gem and a JavaScript implementation)
 * Added support for compiling less stylesheets (requires less gem)
 * Use Ruby libraries (htmlcompressor and uglifier) instead of system commands for compressing HTML and JavaScript files
-* Allow default layout to be set for blog posts, by default this is the `blog` layout.
+* Allow default layout to be set for blog posts (the default layout is `post`)
 * Skip page if front matter attribute +draft+ is set to +true+
 * Added deployer for deploying to Amazon S3
 * Added man page for +awestruct+ command
