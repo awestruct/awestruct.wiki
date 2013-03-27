@@ -220,6 +220,16 @@ Then you can use the minify extension.
 WARNING: The minify extension no longer supports compression of CSS.
 The prefered approach is to rename the file using the extension +.scss+ and allow the Sass engine to compress the output.
 
+== UTF-8 encoding
+
+Open up +_config/site.yml+ and add this line:
+
+ encoding: UTF-8
+
+Trust us on this, it will prevent a lot of pain and suffering.
+
+Long story, short, if you have smart quotes (i.e., quotation mark glyphs) in one of your source files, Ruby will read that file as binary data. What ensues is all sorts of #fail in Awestruct and the libraries it uses. If you set the encoding property, it will force Ruby to treat the input as a UTF-8 string and everyone will be happy.
+
 == Quieter output
 
 When you run Awestruct 0.5.0, you'll notice that there is a lot less output.
