@@ -112,6 +112,8 @@ Here are the engine options that Awestruct presets:
 
 .default-site.yml
 ----
+encoding: UTF-8
+
 haml:
   :attr_wrapper: '"' 
   :escape_attrs: :once
