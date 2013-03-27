@@ -222,11 +222,13 @@ The prefered approach is to rename the file using the extension +.scss+ and allo
 
 == UTF-8 encoding
 
-Open up +_config/site.yml+ and add this line:
-
- encoding: UTF-8
+Enabled by default.
 
 *Trust us on this.* It will prevent a lot of pain and suffering.
+
+If you need to override this for some reason add an +encoding:+ param to your site.yml
+
+For example +encoding: ASCII-8BIT+
 
 Long story, short, if you have smart quotes (i.e., quotation mark glyphs) in one of your source files, Ruby will read that file as binary data. What ensues is all sorts of #fail in Awestruct and the libraries it uses. If you set the encoding property, it will force Ruby to treat the input as a UTF-8 string and everyone will be happy.
 
