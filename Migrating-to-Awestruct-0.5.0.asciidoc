@@ -38,7 +38,40 @@ To run Awestruct (in development mode), you'll use:
  $ bundle exec awestruct -d
 
 There are ways to avoid having to type +bundle exec+, which include a shell alias, a Rake task or using rubygems-bundler.
-That problem is best discussed elsewhere.
+
+Speaking of Rake tasks...
+
+== Rakefile
+
+Awestruct now adds a http://rake.rubyforge.org[Rake] build file, +Rakefile+, to new sites by default.
+The purpose of this build file is to simplify setting up and using Awestruct across the numerous Ruby platforms.
+_It's not required to use Awestruct_, though it does save you time (hopefully).
+
+Now, instead of typing:
+
+ $ awestruct -d
+
+you just type:
+
+ $ rake
+
+While that may only save a few characters, know that it also auto-detects a Bundler environment and does the right thing.
+That means if you're using Bundler, instead of typing:
+
+ $ bundle exec awestruct -d
+
+you just type:
+
+ $ rake
+
+See, isn't that nicer?
+
+It also tells you what commands to type to setup an Awestruct environment (as contributors might need to do).
+
+For more details, read the comments at the top of the https://github.com/awestruct/awestruct/blob/master/lib/awestruct/frameworks/base_Rakefile[Rakefile].
+
+If you don't want to use rake, just ignore or delete the file.
+
 Let's get on with the migration.
 
 == Tilt and dependencies
