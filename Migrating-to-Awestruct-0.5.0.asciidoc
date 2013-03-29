@@ -43,6 +43,8 @@ Speaking of Rake tasks...
 
 == Rakefile
 
+WARNING: This file didn't get bundled in the 0.5.0 gem. Therefore, this feature won't be available until 0.5.1 is released.
+
 Awestruct now adds a http://rake.rubyforge.org[Rake] build file, +Rakefile+, to new sites by default.
 The purpose of this build file is to simplify setting up and using Awestruct across the numerous Ruby platforms.
 _It's not required to use Awestruct_, though it does save you time (hopefully).
