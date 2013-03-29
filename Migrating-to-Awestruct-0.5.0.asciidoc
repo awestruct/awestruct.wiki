@@ -87,6 +87,8 @@ The switch to Tilt means a few things:
 * All engine options are configured in +_config/site.yml+ in a unified way
 ** Awestruct loads some presets defined in +default-site.yml+ within the Awestruct gem
 
+IMPORTANT: Awestruct configures Haml and Slim to generate HTML5 output by default! If you require XHTML output, you need to override this setting in +_config/site.yml+. See the Tilt Options section below to learn how.
+
 Here are some of the dependencies you may need to install (and add to your +Gemfile+):
 
 Haml::
@@ -173,6 +175,14 @@ asciidoctor:
 
 Any engine options that you set in +_config/site.yml+ will be merged with these defaults.
 If the same option is found in both files, the one from +_config/site.yml+ will be used.
+
+Here's an example of how to change the default output of Haml to XHTML instead of the default, HTML5:
+
+._config/site.yml
+----
+haml:
+  :format: :xhtml
+----
 
 The root key is comprised of the engine name or input extension and an optional output extension separated by a vertical bar.
 
