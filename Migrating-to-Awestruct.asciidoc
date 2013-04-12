@@ -1,0 +1,3 @@
+This page contains notes about migrating to Awestruct from other blogging systems, in particular WordPress.
+
+...but right now, it's just a placeholder for what is to come :)
