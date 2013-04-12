@@ -1,3 +1,7 @@
+Welcome to the Awestruct wiki! This wiki is used to collect notes about using Awestruct and brainstorming for new features. Once notes start to take shape into a guide, they should be promoted to a page on the Awestruct site for maximum visibility.
+
+Any GitHub user can create and edit pages on this wiki for documentation, examples, notes, experiences, etc. Don't hesitate to take content from this wiki and convert it into a blog, article or tutorial. There are no walls around these pages.
+
 == Migration guides
 
 * link:wiki/Migrating-to-Awestruct[Migrating to Awestruct]
