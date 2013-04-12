@@ -1,3 +1,3 @@
 This page contains notes about migrating to Awestruct from other blogging systems, in particular WordPress.
 
-...but right now, it's just a placeholder for what is to come :) Feel free to add your input!
+* Some imported HTML may have text strings that cause problems with interpolation during site generation. For example, any source code using EL expressions (e.g., `#{someBean.someProperty}`) will cause the interpolation process to fail, as awestruct is trying to process what it thinks is a Ruby string. Assuming you don't need interpolation, you can disable it globally by adding `interpolate: false` to `_config/site.yml`.
