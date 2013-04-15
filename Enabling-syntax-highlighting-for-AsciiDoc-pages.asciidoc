@@ -1,0 +1,55 @@
+You can highlight source code in an AsciiDoc page either when the Awestruct site is built or when the page is viewed. This page explains how to configure both options.
+
+== highlight.js
+
+If you want to do source highlighting via JavaScript (client-side), which we recommend, there's nothing you have to configure in the Awestruct AsciiDoc integration to make that happen. All you need to do is include http://softwaremaniacs.org/soft/highlight/en[highlight.js] and a highlight.js stylesheet in the page header.
+
+NOTE: Asciicoctor adds these headers when it produces HTML files, but remember that we are running Asciidoctor in embedded mode in Awestruct, so we don't get the HTML head and body tags.
+
+You can see AsciiDoc with source code highlighting in action using highight.js on http://asciidoctor.org. Here's where the highlight.js assets get included:
+
+JavaScript::
+https://github.com/asciidoctor/asciidoctor.github.com/blob/develop/_layouts/base.html.slim#L149[base.html.slim#L149]
+CSS::
+https://github.com/asciidoctor/asciidoctor.github.com/blob/develop/stylesheets/styles.scss#L728[styles.scss#L728]
+
+The highlight.js script in use on asciidoctor.org is a custom build. I recommend making a custom build since the project hasn't been released in a long time and has tons of new features that aren't in 1.7.3.
+
+Here's how to make a custom build:
+
+----
+git clone git://github.com/isagalaev/highlight.js.git
+cd highlight.js
+python3 tools/build.py xml javascript java ruby asciidoc
+----
+
+That will create the build build/highlight.pack.js. Copy that to the javascripts directory in your Awestruct project.
+
+== CodeRay
+
+The alternative to highlight.js is CodeRay, which highlights the source at build time. If you want to use CodeRay, then you'd configure Asciidoctor in _config/site.yml using the new template engine configuration mechanism in Awestruct 0.5.0. Here's an example:
+
+[source,yaml]
+----
+asciidoctor:
+  :attributes: 
+    source-highlighter: coderay
+    coderay-css: style
+----
+
+If you want to style the tokens using CSS, then change coderay-css to class and include the CodeRay stylesheet in the header. In haml, that would be:
+
+[source,haml]
+----
+%style
+  - ::CodeRay::Encoders[:html]::CSS.new(:default).stylesheet
+----
+
+Remember to add the coderay gem to your Gemfile.
+
+.Gemfile
+----
+gem 'coderay', '~> 1.0.9'
+----
+
+Then run +bundle install+ to install it.
