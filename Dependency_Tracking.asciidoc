@@ -1,1 +1,17 @@
 Document the current dependency tracking mechanism and brainstorm new ideas for improving it.
+
+== Current Dependency Tracking mechanism
+
+TODO
+
+== New ideas
+
+An +Awestruct::Page+ should know everything about itself:
+
+* how to render itself, or at least which handler to call
+* if it has front matter, it should have those variables as part of itself
+* it's dependencies including partials. 
++
+I wouldn't consider the style sheet part of this, or Javascript as those are pulled into the page via the browser and a change to a CSS file or Javascript file will not necessitate a rebuilding of a page.
++
+* would be nice if a page knew which extensions modify it or it's metadata.
