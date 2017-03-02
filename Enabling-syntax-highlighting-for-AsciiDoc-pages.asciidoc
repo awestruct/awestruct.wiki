@@ -4,7 +4,7 @@ You can highlight source code in an AsciiDoc page either when the Awestruct site
 
 If you want to do source highlighting via JavaScript (client-side), which we recommend, there's nothing you have to configure in the Awestruct AsciiDoc integration to make that happen. All you need to do is include http://softwaremaniacs.org/soft/highlight/en[highlight.js] and a highlight.js stylesheet in the base template.
 
-NOTE: Asciicoctor adds these headers when it produces HTML files, but remember that we are running Asciidoctor in embedded mode in Awestruct, so we don't get the HTML head and body tags.
+NOTE: Asciidoctor adds these headers when it produces HTML files, but remember that we are running Asciidoctor in embedded mode in Awestruct, so we don't get the HTML head and body tags.
 
 You can see AsciiDoc with source code highlighting in action using highight.js on http://asciidoctor.org. Here's where the highlight.js assets get included:
 
